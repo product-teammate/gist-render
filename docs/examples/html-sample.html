@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sample slides</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; }
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    scroll-snap-align: start;
+  }
+  main { scroll-snap-type: y mandatory; height: 100vh; overflow-y: scroll; }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 1rem; }
+  p  { font-size: clamp(1rem, 2.5vw, 1.5rem); max-width: 60ch; }
+  .s1 { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+  .s2 { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .s3 { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; }
+</style>
+</head>
+<body>
+<main>
+  <section class="slide s1">
+    <h1>Hello from a Gist</h1>
+    <p>This HTML was fetched from a raw gist URL and rendered in a sandboxed iframe.</p>
+  </section>
+  <section class="slide s2">
+    <h1>Scroll for more</h1>
+    <p>Use this viewer for slides, demos, or any self-contained HTML artifact.</p>
+  </section>
+  <section class="slide s3">
+    <h1>That's it</h1>
+    <p>Build something and paste the raw URL into gist-render.</p>
+  </section>
+</main>
+</body>
+</html>

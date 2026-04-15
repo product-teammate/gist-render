@@ -24,6 +24,7 @@
         <legend>Content type</legend>
         <label><input type="radio" name="type" value="quiz" checked /> Quiz</label>
         <label><input type="radio" name="type" value="flashcard" /> Flashcard</label>
+        <label><input type="radio" name="type" value="html" /> HTML</label>
       </fieldset>
 
       <label for="title-override">Title override (optional)</label>
@@ -38,6 +39,7 @@
     <ul class="examples">
       <li><a href="viewer/?type=quiz&amp;gist=examples/quiz-sample.json">Bundled quiz sample</a></li>
       <li><a href="viewer/?type=flashcard&amp;gist=examples/flashcard-sample.json">Bundled flashcard sample</a></li>
+      <li><a href="htmlviewer/?gist=../examples/html-sample.html">Bundled HTML sample (slides)</a></li>
     </ul>
     <p class="muted">
       See <a href="https://github.com/product-teammate/gist-render#readme">README</a>
@@ -56,10 +58,14 @@
     var title = (data.get('title') || '').trim();
     if (!gist) return;
     var params = new URLSearchParams();
-    params.set('type', type);
     params.set('gist', gist);
     if (title) params.set('title', title);
-    window.location.href = 'viewer/?' + params.toString();
+    if (type === 'html') {
+      window.location.href = 'htmlviewer/?' + params.toString();
+    } else {
+      params.set('type', type);
+      window.location.href = 'viewer/?' + params.toString();
+    }
   });
 })();
 </script>

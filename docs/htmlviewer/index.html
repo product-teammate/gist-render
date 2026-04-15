@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>gist-render — HTML viewer</title>
+<link rel="stylesheet" href="../viewer/style.css" />
+<meta name="color-scheme" content="light dark" />
+<style>
+  .html-stage {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    background: Canvas;
+  }
+  .html-stage .viewer-header {
+    flex: 0 0 auto;
+  }
+  .html-frame {
+    flex: 1 1 auto;
+    width: 100%;
+    border: 0;
+    background: Canvas;
+  }
+  .html-error {
+    padding: 2rem;
+  }
+  .toolbar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  .toolbar a, .toolbar button {
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="html-stage">
+  <header class="viewer-header" role="banner">
+    <a class="back" href="../" aria-label="Back to home">&larr; Home</a>
+    <div class="meta">
+      <h1 id="title">Loading…</h1>
+      <p id="submeta" class="muted"></p>
+    </div>
+    <div class="toolbar">
+      <a id="raw-link" href="#" target="_blank" rel="noopener">Raw</a>
+      <button id="fullscreen-btn" type="button">Fullscreen</button>
+    </div>
+  </header>
+  <iframe
+    id="html-frame"
+    class="html-frame"
+    sandbox="allow-scripts allow-popups allow-forms allow-modals"
+    referrerpolicy="no-referrer"
+    title="Gist HTML content"
+  ></iframe>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
