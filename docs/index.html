@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>gist-render — quiz &amp; flashcard viewer</title>
+<link rel="stylesheet" href="viewer/style.css" />
+<meta name="color-scheme" content="light dark" />
+</head>
+<body>
+<main class="landing">
+  <header class="landing-header">
+    <h1>gist-render</h1>
+    <p class="tagline">Render interactive quizzes &amp; flashcards from a GitHub Gist.</p>
+  </header>
+
+  <section class="card" aria-labelledby="open-heading">
+    <h2 id="open-heading">Open a gist</h2>
+    <form id="open-form">
+      <label for="gist-url">Raw gist URL (<code>.json</code>)</label>
+      <input type="url" id="gist-url" name="gist-url" placeholder="https://gist.githubusercontent.com/user/abc123/raw/quiz.json" required />
+
+      <fieldset class="type-select">
+        <legend>Content type</legend>
+        <label><input type="radio" name="type" value="quiz" checked /> Quiz</label>
+        <label><input type="radio" name="type" value="flashcard" /> Flashcard</label>
+      </fieldset>
+
+      <label for="title-override">Title override (optional)</label>
+      <input type="text" id="title-override" name="title" placeholder="My deck" />
+
+      <button type="submit">Open viewer</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="examples-heading">
+    <h2 id="examples-heading">Examples</h2>
+    <ul class="examples">
+      <li><a href="viewer/?type=quiz&amp;gist=examples/quiz-sample.json">Bundled quiz sample</a></li>
+      <li><a href="viewer/?type=flashcard&amp;gist=examples/flashcard-sample.json">Bundled flashcard sample</a></li>
+    </ul>
+    <p class="muted">
+      See <a href="https://github.com/product-teammate/gist-render#readme">README</a>
+      for the JSON schema &amp; URL contract.
+    </p>
+  </section>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('open-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    var gist = (data.get('gist-url') || '').trim();
+    var type = data.get('type') || 'quiz';
+    var title = (data.get('title') || '').trim();
+    if (!gist) return;
+    var params = new URLSearchParams();
+    params.set('type', type);
+    params.set('gist', gist);
+    if (title) params.set('title', title);
+    window.location.href = 'viewer/?' + params.toString();
+  });
+})();
+</script>
+</body>
+</html>

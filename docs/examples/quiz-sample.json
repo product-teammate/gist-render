@@ -1,0 +1,29 @@
+{
+  "title": "Sample quiz — phrasal verbs",
+  "created_at": "2026-04-14",
+  "author": "gist-render",
+  "shuffle": false,
+  "items": [
+    {
+      "type": "mcq",
+      "q": "'Give up' is closest in meaning to…?",
+      "options": ["stop trying", "give a gift", "ascend", "wake up"],
+      "correct": 0,
+      "explanation": "'Give up' = stop trying, surrender. Example: Don't give up on your dreams."
+    },
+    {
+      "type": "fill-blank",
+      "q": "Complete: 'Please ___ the lights before leaving.'",
+      "answer": "turn off",
+      "accept": ["turn off", "switch off"],
+      "explanation": "'Turn off' and 'switch off' both mean to deactivate a device."
+    },
+    {
+      "type": "mcq",
+      "q": "Which verb means to postpone an event?",
+      "options": ["put off", "put on", "put up", "put down"],
+      "correct": 0,
+      "explanation": "'Put off' = postpone. Example: We had to put off the meeting until Friday."
+    }
+  ]
+}

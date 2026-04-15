@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>gist-render viewer</title>
+<link rel="stylesheet" href="style.css" />
+<meta name="color-scheme" content="light dark" />
+</head>
+<body>
+<header class="viewer-header" role="banner">
+  <a class="back" href="../" aria-label="Back to home">&larr; Home</a>
+  <div class="meta">
+    <h1 id="title">Loading…</h1>
+    <p id="submeta" class="muted"></p>
+  </div>
+  <div class="progress" aria-hidden="true">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+</header>
+
+<main id="stage" class="stage" aria-live="polite"></main>
+
+<footer class="viewer-footer">
+  <p class="muted">
+    <a href="https://github.com/product-teammate/gist-render">gist-render</a>
+    &middot; <span id="counter"></span>
+  </p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

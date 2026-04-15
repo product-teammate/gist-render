@@ -1,0 +1,24 @@
+{
+  "title": "Sample deck — B2 phrasal verbs",
+  "created_at": "2026-04-14",
+  "cards": [
+    {
+      "front": "give up",
+      "back": "stop trying, surrender",
+      "example": "Don't give up on your dreams.",
+      "tags": ["phrasal-verb", "b2"]
+    },
+    {
+      "front": "turn off",
+      "back": "deactivate a device; also: repel someone",
+      "example": "Please turn off the lights.",
+      "tags": ["phrasal-verb"]
+    },
+    {
+      "front": "put off",
+      "back": "postpone",
+      "example": "We had to put off the meeting.",
+      "tags": ["phrasal-verb", "b2"]
+    }
+  ]
+}
